@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ayla ucun</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #0f0f0f;
+  color: white;
+  text-align: center;
+  overflow-x: hidden;
+}
+
+section {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 40px;
+}
+
+h1 {
+  font-size: 2.5rem;
+  max-width: 800px;
+}
+
+p {
+  font-size: 1.2rem;
+  max-width: 700px;
+  line-height: 1.6;
+}
+
+button {
+  padding: 12px 30px;
+  border: none;
+  border-radius: 25px;
+  font-size: 1rem;
+  cursor: pointer;
+  background: white;
+  color: black;
+  margin: 10px;
+  transition: 0.2s;
+}
+
+button:hover {
+  background: #ffb6c1;
+}
+
+/* Popup */
+#popup {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.8);
+  display: none;
+  justify-content: center;
+  align-items: center;
+}
+
+#popup div {
+  background: #111;
+  padding: 30px;
+  border-radius: 12px;
+  max-width: 500px;
+  font-size: 1.2rem;
+}
+
+/* Hearts */
+.heart {
+  position: fixed;
+  bottom: -10px;
+  font-size: 20px;
+  animation: float 6s linear infinite;
+  opacity: 0.7;
+}
+
+@keyframes float {
+  from { transform: translateY(0); }
+  to { transform: translateY(-110vh); }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Page 1 -->
+<section>
+  <h1>Ayla, bunu oxumaga vaxt ayirdigin ucun cox sag ol.</h1>
+  <p>Son vaxtlar her sey yaxsi getmedi ve bunun ucun uzr isteyirem.</p>
+</section>
+
+<!-- Page 2 -->
+<section>
+  <p>Seni incitdiyimi bilirem. Bunu qesden etmirdim, amma etdim.</p>
+  <p>Seni itirmekden qorxuram ve bunu duzeltmek isteyirem.</p>
+</section>
+
+<!-- Popup Button -->
+<section>
+  <button onclick="showPopup()">Bunu oxumadan getme</button>
+</section>
+
+<!-- Final Page -->
+<section>
+  <h1>Ayla, menim geleceyim olmaq isterdin?</h1>
+  <div>
+    <button onclick="yesClick()">He</button>
+    <button id="noBtn">Yox</button>
+  </div>
+</section>
+
+<!-- Popup -->
+<div id="popup" onclick="hidePopup()">
+  <div>
+    Eger her seyi yeniden yasasaq, yeniden seni secerdim. Hech tereddud etmeden.
+  </div>
+</div>
+
+<script>
+// popup
+function showPopup() {
+  document.getElementById("popup").style.display = "flex";
+}
+function hidePopup() {
+  document.getElementById("popup").style.display = "none";
+}
+
+// yes click
+function yesClick() {
+  document.body.innerHTML = `
+  <section>
+    <h1>Men artiq cavabi bilirdim.<br>Seni sevirem.</h1>
+  </section>`;
+}
+
+// No button prank
+const noBtn = document.getElementById("noBtn");
+
+noBtn.addEventListener("mouseover", () => {
+  const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+  const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+
+  noBtn.style.position = "fixed";
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
+});
+
+// if somehow clicked
+noBtn.addEventListener("click", () => {
+  alert("Yox secmek mumkun deyil 🙂");
+});
+
+// heart animation
+setInterval(() => {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "❤️";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.animationDuration = (3 + Math.random()*3) + "s";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 6000);
+}, 300);
+</script>
+
+</body>
+</html>
